@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ appointment.appointment_number }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="fw-bold mb-0">Appointment {{ appointment.appointment_number }}</h4>
+  <a href="{% url 'appointments:update' appointment.pk %}" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> Edit</a>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="hms-card p-4">
+      <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Patient</dt><dd class="col-sm-8"><a href="{{ appointment.patient.get_absolute_url }}">{{ appointment.patient.full_name }}</a></dd>
+        <dt class="col-sm-4 text-muted">Doctor</dt><dd class="col-sm-8">{{ appointment.doctor.full_name }} ({{ appointment.doctor.specialization }})</dd>
+        <dt class="col-sm-4 text-muted">Date / Time</dt><dd class="col-sm-8">{{ appointment.appointment_date|date:"d M Y" }} at {{ appointment.appointment_time|time:"h:i A" }}</dd>
+        <dt class="col-sm-4 text-muted">Type</dt><dd class="col-sm-8">{{ appointment.get_appointment_type_display }}</dd>
+        <dt class="col-sm-4 text-muted">Status</dt><dd class="col-sm-8"><span class="badge badge-soft-info">{{ appointment.get_status_display }}</span></dd>
+        <dt class="col-sm-4 text-muted">Reason for Visit</dt><dd class="col-sm-8">{{ appointment.reason_for_visit|default:"-" }}</dd>
+        <dt class="col-sm-4 text-muted">Symptoms</dt><dd class="col-sm-8">{{ appointment.symptoms|default:"-" }}</dd>
+        <dt class="col-sm-4 text-muted">Consultation Fee</dt><dd class="col-sm-8">₹{{ appointment.consultation_fee }} {% if appointment.is_paid %}<span class="badge badge-soft-success">Paid</span>{% else %}<span class="badge badge-soft-warning">Unpaid</span>{% endif %}</dd>
+        <dt class="col-sm-4 text-muted">Notes</dt><dd class="col-sm-8">{{ appointment.notes|default:"-" }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

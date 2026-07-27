@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}EMR Records{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Electronic Medical Records</h4><p class="text-muted mb-0"><span class="badge badge-soft-secondary">Sample UI Data - backend coming soon</span></p></div>
+  <a href="{% url 'emr:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Record</a>
+</div>
+<div class="hms-card table-card p-0">
+  <div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Record ID</th><th>Patient</th><th>Date</th><th>Doctor</th><th>Diagnosis</th><th>Type</th><th></th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td class="fw-semibold">{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.date }}</td>
+        <td>{{ r.doctor }}</td><td>{{ r.diagnosis }}</td><td><span class="badge badge-soft-info">{{ r.type }}</span></td>
+        <td class="text-end"><a href="{% url 'emr:detail' r.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

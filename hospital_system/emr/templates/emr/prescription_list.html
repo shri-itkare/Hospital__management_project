@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Prescriptions{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Prescriptions</h4><p class="text-muted mb-0"><span class="badge badge-soft-secondary">Sample UI Data</span></p></div>
+  <a href="{% url 'emr:prescription_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Prescription</a>
+</div>
+<div class="row g-3">
+  {% for rx in prescriptions %}
+  <div class="col-md-6">
+    <div class="hms-card p-3">
+      <div class="d-flex justify-content-between mb-2">
+        <div><span class="fw-semibold">{{ rx.id }}</span><div class="text-muted small">{{ rx.patient_name }} &middot; {{ rx.date }}</div></div>
+        <span class="badge badge-soft-info align-self-start">{{ rx.doctor }}</span>
+      </div>
+      <ul class="list-unstyled mb-2 small">
+        {% for m in rx.medicines %}<li><i class="bi bi-capsule text-primary"></i> {{ m.name }} — {{ m.dosage }}, {{ m.frequency }} for {{ m.duration }}</li>{% endfor %}
+      </ul>
+      <a href="{% url 'emr:prescription_detail' rx.id %}" class="btn btn-sm btn-outline-primary">View Full Prescription</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

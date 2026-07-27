@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}New Admission{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">New IPD Admission</h4></div>
+<div class="alert alert-info"><i class="bi bi-info-circle"></i> This form is UI-only for now — submitting is disabled until the IPD backend (models for Ward/Bed/Admission) is implemented.</div>
+<div class="hms-card p-4">
+  <form>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label small fw-semibold">Patient</label><select class="form-select"><option>Search patient...</option></select></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Attending Doctor</label><select class="form-select"><option>Select doctor...</option></select></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Ward</label>
+        <select class="form-select">{% for w in wards %}<option>{{ w.name }}</option>{% endfor %}</select>
+      </div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Bed Number</label><input type="text" class="form-control" placeholder="e.g. GW-11"></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Admission Date</label><input type="date" class="form-control"></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Diagnosis</label><input type="text" class="form-control"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="button" class="btn btn-primary px-4" disabled>Admit Patient</button>
+      <a href="{% url 'ipd:list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

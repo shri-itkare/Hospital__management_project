@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">My Profile</h4></div>
+<div class="hms-card p-4" style="max-width:600px;">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <span class="avatar-circle" style="width:64px;height:64px;font-size:1.5rem;">{{ profile_user.first_name|default:profile_user.username|first|upper }}</span>
+    <div>
+      <h5 class="mb-0 fw-bold">{{ profile_user.get_full_name|default:profile_user.username }}</h5>
+      <span class="badge badge-soft-info">{{ profile_user.get_role_display }}</span>
+    </div>
+  </div>
+  <dl class="row mb-0">
+    <dt class="col-sm-4 text-muted">Username</dt><dd class="col-sm-8">{{ profile_user.username }}</dd>
+    <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ profile_user.email|default:"-" }}</dd>
+    <dt class="col-sm-4 text-muted">Phone</dt><dd class="col-sm-8">{{ profile_user.phone_number|default:"-" }}</dd>
+    <dt class="col-sm-4 text-muted">Address</dt><dd class="col-sm-8">{{ profile_user.address|default:"-" }}</dd>
+    <dt class="col-sm-4 text-muted">Date Joined</dt><dd class="col-sm-8">{{ profile_user.date_of_joining|default:"-" }}</dd>
+  </dl>
+</div>
+{% endblock %}

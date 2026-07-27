@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h4 class="fw-bold mb-0">Welcome back, {{ user.first_name|default:user.username }} 👋</h4>
+    <p class="text-muted mb-0">Here's what's happening at your hospital today.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'patients:create' %}" class="btn btn-primary"><i class="bi bi-person-plus-fill"></i> New Patient</a>
+    <a href="{% url 'appointments:create' %}" class="btn btn-outline-primary"><i class="bi bi-calendar-plus"></i> New Appointment</a>
+  </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-blue h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-label">Total Patients</div>
+          <h3>{{ total_patients }}</h3>
+        </div>
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-teal h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-label">Active Doctors</div>
+          <h3>{{ total_doctors }}</h3>
+        </div>
+        <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-orange h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-label">Today's Appointments</div>
+          <h3>{{ todays_appointments_count }}</h3>
+        </div>
+        <div class="stat-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-purple h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-label">Hospital Staff</div>
+          <h3>{{ total_staff }}</h3>
+        </div>
+        <div class="stat-icon"><i class="bi bi-person-workspace"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-green h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Completed Today</div><h3>{{ completed_today }}</h3></div>
+        <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card bg-grad-pink h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Pending Appointments</div><h3>{{ pending_appointments }}</h3></div>
+        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="hms-card p-3 h-100">
+      <h6 class="fw-bold mb-3">Appointments - Last 7 Days</h6>
+      <canvas id="trendChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hms-card p-3 h-100">
+      <h6 class="fw-bold mb-3">Appointment Status</h6>
+      <canvas id="statusChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="hms-card p-3 h-100">
+      <h6 class="fw-bold mb-3">Doctors by Department</h6>
+      <canvas id="deptChart" height="160"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="hms-card p-3 h-100">
+      <h6 class="fw-bold mb-3">Patient Gender Distribution</h6>
+      <canvas id="genderChart" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent lists -->
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="hms-card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">Recently Registered Patients</h6>
+        <a href="{% url 'patients:list' %}" class="small">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <tbody>
+          {% for p in recent_patients %}
+            <tr>
+              <td><span class="avatar-circle">{{ p.first_name|first|upper }}</span></td>
+              <td><a href="{{ p.get_absolute_url }}" class="text-decoration-none fw-semibold">{{ p.full_name }}</a><br><span class="text-muted small">{{ p.patient_id }}</span></td>
+              <td class="text-muted small">{{ p.phone_number }}</td>
+              <td class="text-muted small">{{ p.registered_on|date:"d M Y" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td class="empty-state">No patients yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="hms-card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">Upcoming Appointments</h6>
+        <a href="{% url 'appointments:list' %}" class="small">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <tbody>
+          {% for a in upcoming_appointments %}
+            <tr>
+              <td><a href="{{ a.get_absolute_url }}" class="text-decoration-none fw-semibold">{{ a.patient.full_name }}</a><br><span class="text-muted small">with {{ a.doctor.full_name }}</span></td>
+              <td class="text-muted small">{{ a.appointment_date|date:"d M" }}<br>{{ a.appointment_time|time:"h:i A" }}</td>
+              <td>
+                {% if a.status == 'COMPLETED' %}<span class="badge badge-soft-success">{{ a.get_status_display }}</span>
+                {% elif a.status == 'CANCELLED' or a.status == 'NO_SHOW' %}<span class="badge badge-soft-danger">{{ a.get_status_display }}</span>
+                {% else %}<span class="badge badge-soft-info">{{ a.get_status_display }}</span>{% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td class="empty-state">No upcoming appointments.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const trendCtx = document.getElementById('trendChart');
+  new Chart(trendCtx, {
+    type: 'line',
+    data: {
+      labels: {{ trend_labels|safe }},
+      datasets: [{
+        label: 'Appointments',
+        data: {{ trend_data|safe }},
+        borderColor: '#0d6efd',
+        backgroundColor: 'rgba(13,110,253,0.1)',
+        fill: true,
+        tension: 0.35,
+      }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  const statusCtx = document.getElementById('statusChart');
+  new Chart(statusCtx, {
+    type: 'doughnut',
+    data: {
+      labels: {{ status_labels|safe }},
+      datasets: [{ data: {{ status_data|safe }}, backgroundColor: ['#0d6efd','#14b8a6','#f97316','#22c55e','#ef4444','#a855f7'] }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } } }
+  });
+
+  const deptCtx = document.getElementById('deptChart');
+  new Chart(deptCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ dept_labels|safe }},
+      datasets: [{ label: 'Doctors', data: {{ dept_data|safe }}, backgroundColor: '#14b8a6', borderRadius: 6 }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+
+  const genderCtx = document.getElementById('genderChart');
+  new Chart(genderCtx, {
+    type: 'pie',
+    data: {
+      labels: {{ gender_labels|safe }},
+      datasets: [{ data: {{ gender_data|safe }}, backgroundColor: ['#0d6efd','#ec4899','#f97316'] }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } } }
+  });
+</script>
+{% endblock %}

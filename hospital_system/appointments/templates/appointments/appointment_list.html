@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="fw-bold mb-0">OPD Appointments</h4>
+  <a href="{% url 'appointments:create' %}" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> Book Appointment</a>
+</div>
+
+<div class="hms-card p-3 mb-3">
+  <form class="row g-2" method="get">
+    <div class="col-md-3"><input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search patient, doctor, ID..."></div>
+    <div class="col-md-3">
+      <select name="doctor" class="form-select">
+        <option value="">All Doctors</option>
+        {% for d in doctors %}<option value="{{ d.id }}" {% if selected_doctor == d.id|stringformat:"s" %}selected{% endif %}>{{ d.full_name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="status" class="form-select">
+        <option value="">All Status</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><input type="date" name="date" value="{{ selected_date }}" class="form-control"></div>
+    <div class="col-md-1"><button class="btn btn-outline-primary w-100"><i class="bi bi-search"></i></button></div>
+  </form>
+</div>
+
+<div class="hms-card table-card p-0">
+  <div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Appt #</th><th>Patient</th><th>Doctor</th><th>Date / Time</th><th>Type</th><th>Status</th><th>Fee</th><th></th></tr></thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td class="fw-semibold">{{ a.appointment_number }}</td>
+        <td><a href="{{ a.patient.get_absolute_url }}" class="text-decoration-none">{{ a.patient.full_name }}</a></td>
+        <td>{{ a.doctor.full_name }}</td>
+        <td>{{ a.appointment_date|date:"d M Y" }}<br><span class="text-muted small">{{ a.appointment_time|time:"h:i A" }}</span></td>
+        <td>{{ a.get_appointment_type_display }}</td>
+        <td>
+          {% if a.status == 'COMPLETED' %}<span class="badge badge-soft-success">{{ a.get_status_display }}</span>
+          {% elif a.status == 'CANCELLED' or a.status == 'NO_SHOW' %}<span class="badge badge-soft-danger">{{ a.get_status_display }}</span>
+          {% elif a.status == 'IN_PROGRESS' %}<span class="badge badge-soft-warning">{{ a.get_status_display }}</span>
+          {% else %}<span class="badge badge-soft-info">{{ a.get_status_display }}</span>{% endif %}
+        </td>
+        <td>₹{{ a.consultation_fee }} {% if a.is_paid %}<i class="bi bi-check-circle-fill text-success" title="Paid"></i>{% else %}<i class="bi bi-clock-fill text-warning" title="Unpaid"></i>{% endif %}</td>
+        <td class="text-end">
+          <a href="{{ a.get_absolute_url }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+          <a href="{% url 'appointments:update' a.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'appointments:delete' a.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="8" class="empty-state">No appointments found.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

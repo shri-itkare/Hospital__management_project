@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ admission.admission_id }}{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">Admission {{ admission.admission_id }}</h4></div>
+<div class="hms-card p-4">
+  <dl class="row mb-0">
+    <dt class="col-sm-3 text-muted">Patient</dt><dd class="col-sm-9">{{ admission.patient_name }}</dd>
+    <dt class="col-sm-3 text-muted">Ward / Bed</dt><dd class="col-sm-9">{{ admission.ward }} / {{ admission.bed_no }}</dd>
+    <dt class="col-sm-3 text-muted">Attending Doctor</dt><dd class="col-sm-9">{{ admission.doctor }}</dd>
+    <dt class="col-sm-3 text-muted">Admitted On</dt><dd class="col-sm-9">{{ admission.admission_date }}</dd>
+    <dt class="col-sm-3 text-muted">Diagnosis</dt><dd class="col-sm-9">{{ admission.diagnosis }}</dd>
+    <dt class="col-sm-3 text-muted">Status</dt><dd class="col-sm-9">{{ admission.status }}</dd>
+  </dl>
+  <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle"></i> This is sample UI data. Backend for IPD module will be implemented next.</div>
+</div>
+{% endblock %}

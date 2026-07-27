@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="fw-bold mb-0">Doctors</h4>
+  <a href="{% url 'doctors:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Doctor</a>
+</div>
+
+<div class="hms-card p-3 mb-3">
+  <form class="row g-2" method="get">
+    <div class="col-md-4"><input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search name, specialization, ID..."></div>
+    <div class="col-md-3">
+      <select name="department" class="form-select">
+        <option value="">All Departments</option>
+        {% for d in departments %}<option value="{{ d.id }}" {% if selected_department == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="availability" class="form-select">
+        <option value="">All Availability</option>
+        {% for value, label in availability_choices %}<option value="{{ value }}" {% if selected_availability == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100"><i class="bi bi-search"></i> Filter</button></div>
+  </form>
+</div>
+
+<div class="row g-3">
+  {% for d in doctors %}
+  <div class="col-md-6 col-lg-4">
+    <div class="hms-card p-3 h-100">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <span class="avatar-circle" style="width:52px;height:52px;">{{ d.first_name|first|upper }}</span>
+        <div>
+          <a href="{{ d.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ d.full_name }}</a>
+          <div class="text-muted small">{{ d.specialization }}</div>
+        </div>
+      </div>
+      <div class="small text-muted mb-1"><i class="bi bi-diagram-3"></i> {{ d.department.name|default:"Unassigned" }}</div>
+      <div class="small text-muted mb-1"><i class="bi bi-telephone"></i> {{ d.phone_number }}</div>
+      <div class="small text-muted mb-2"><i class="bi bi-cash-coin"></i> Fee: ₹{{ d.consultation_fee }}</div>
+      {% if d.availability_status == 'AVAILABLE' %}<span class="badge badge-soft-success">{{ d.get_availability_status_display }}</span>
+      {% elif d.availability_status == 'ON_LEAVE' %}<span class="badge badge-soft-warning">{{ d.get_availability_status_display }}</span>
+      {% else %}<span class="badge badge-soft-danger">{{ d.get_availability_status_display }}</span>{% endif %}
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'doctors:update' d.pk %}" class="btn btn-sm btn-outline-secondary flex-fill"><i class="bi bi-pencil"></i> Edit</a>
+        <a href="{% url 'doctors:delete' d.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty-state"><i class="bi bi-person-badge fs-1 d-block mb-2"></i>No doctors found.</div></div>
+  {% endfor %}
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

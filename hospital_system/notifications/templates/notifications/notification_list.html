@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Notification Center</h4><p class="text-muted mb-0">Email/SMS ready <span class="badge badge-soft-secondary">Sample UI Data</span></p></div>
+  <a href="{% url 'notifications:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Send Notification</a>
+</div>
+<div class="hms-card table-card p-0">
+  <div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Channel</th><th>Recipient</th><th>Subject</th><th>Message</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for n in notifications %}
+      <tr>
+        <td>{% if n.channel == 'Email' %}<i class="bi bi-envelope-fill text-primary"></i>{% else %}<i class="bi bi-chat-dots-fill text-success"></i>{% endif %} {{ n.channel }}</td>
+        <td>{{ n.recipient }}</td>
+        <td class="fw-semibold">{{ n.subject }}</td>
+        <td class="text-muted small">{{ n.message }}</td>
+        <td>{{ n.date }}</td>
+        <td>
+          {% if n.status == 'Sent' %}<span class="badge badge-soft-success">{{ n.status }}</span>
+          {% elif n.status == 'Pending' %}<span class="badge badge-soft-warning">{{ n.status }}</span>
+          {% else %}<span class="badge badge-soft-danger">{{ n.status }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

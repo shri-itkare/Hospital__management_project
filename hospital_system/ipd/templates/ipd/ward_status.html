@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Ward & Bed Status{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Ward & Bed Status</h4><p class="text-muted mb-0">Live occupancy overview <span class="badge badge-soft-secondary">Sample UI Data</span></p></div>
+  <a href="{% url 'ipd:list' %}" class="btn btn-outline-primary">View Admissions</a>
+</div>
+<div class="row g-3">
+  {% for w in wards %}
+  <div class="col-md-6 col-lg-4">
+    <div class="hms-card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">{{ w.name }}</h6>
+        <span class="badge badge-soft-info">{{ w.available }} beds free</span>
+      </div>
+      <div class="progress mb-2" style="height:10px;">
+        <div class="progress-bar bg-primary" style="width: {% widthratio w.occupied w.total_beds 100 %}%"></div>
+      </div>
+      <div class="text-muted small">{{ w.occupied }} / {{ w.total_beds }} beds occupied</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

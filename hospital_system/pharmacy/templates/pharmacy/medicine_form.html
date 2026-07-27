@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Add Medicine{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">Add Medicine to Inventory</h4></div>
+<div class="alert alert-info"><i class="bi bi-info-circle"></i> UI-only preview. Backend coming later.</div>
+<div class="hms-card p-4">
+  <form>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label small fw-semibold">Medicine Name</label><input class="form-control"></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Category</label><input class="form-control"></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Stock Quantity</label><input type="number" class="form-control"></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Unit</label><input class="form-control" placeholder="Tablets/Vials/etc."></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Price per Unit</label><input type="number" step="0.01" class="form-control"></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Expiry Date</label><input type="date" class="form-control"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="button" class="btn btn-primary px-4" disabled>Save Medicine</button>
+      <a href="{% url 'pharmacy:list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

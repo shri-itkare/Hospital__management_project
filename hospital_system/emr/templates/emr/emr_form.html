@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}New EMR Record{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">New Medical Record</h4></div>
+<div class="alert alert-info"><i class="bi bi-info-circle"></i> UI-only preview. Backend (models + file uploads for medical documents) coming later.</div>
+<div class="hms-card p-4">
+  <form>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label small fw-semibold">Patient</label><select class="form-select"><option>Search patient...</option></select></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Doctor</label><select class="form-select"><option>Select doctor...</option></select></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Visit Date</label><input type="date" class="form-control"></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Visit Type</label><select class="form-select"><option>Consultation</option><option>Follow-up</option><option>Admission</option></select></div>
+      <div class="col-md-12"><label class="form-label small fw-semibold">Diagnosis</label><textarea class="form-control" rows="2"></textarea></div>
+      <div class="col-md-12"><label class="form-label small fw-semibold">Vitals (BP, Pulse, Temp, etc.)</label><input type="text" class="form-control"></div>
+      <div class="col-md-12"><label class="form-label small fw-semibold">Upload Medical Documents / Reports</label><input type="file" class="form-control"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="button" class="btn btn-primary px-4" disabled>Save Record</button>
+      <a href="{% url 'emr:list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

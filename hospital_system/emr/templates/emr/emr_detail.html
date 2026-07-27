@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ record.id }}{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">Medical Record {{ record.id }}</h4></div>
+<div class="hms-card p-4">
+  <dl class="row mb-0">
+    <dt class="col-sm-3 text-muted">Patient</dt><dd class="col-sm-9">{{ record.patient_name }}</dd>
+    <dt class="col-sm-3 text-muted">Date</dt><dd class="col-sm-9">{{ record.date }}</dd>
+    <dt class="col-sm-3 text-muted">Doctor</dt><dd class="col-sm-9">{{ record.doctor }}</dd>
+    <dt class="col-sm-3 text-muted">Diagnosis</dt><dd class="col-sm-9">{{ record.diagnosis }}</dd>
+    <dt class="col-sm-3 text-muted">Vitals</dt><dd class="col-sm-9">{{ record.vitals }}</dd>
+    <dt class="col-sm-3 text-muted">Visit Type</dt><dd class="col-sm-9">{{ record.type }}</dd>
+  </dl>
+  <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle"></i> Sample data — EMR backend & file-upload for reports to be added next.</div>
+</div>
+{% endblock %}

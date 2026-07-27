@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Blood Bank{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Blood Bank Inventory</h4><p class="text-muted mb-0"><span class="badge badge-soft-secondary">Sample UI Data - backend coming soon</span></p></div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'bloodbank:donor_list' %}" class="btn btn-outline-primary"><i class="bi bi-people"></i> Donors</a>
+    <a href="{% url 'bloodbank:request_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Blood Request</a>
+  </div>
+</div>
+<div class="row g-3">
+  {% for b in inventory %}
+  <div class="col-6 col-md-3">
+    <div class="hms-card p-3 text-center">
+      <div class="fs-3 fw-bold text-danger">{{ b.blood_group }}</div>
+      <div class="fs-5 fw-semibold">{{ b.units_available }} units</div>
+      {% if b.status == 'Sufficient' %}<span class="badge badge-soft-success">{{ b.status }}</span>
+      {% elif b.status == 'Low' %}<span class="badge badge-soft-warning">{{ b.status }}</span>
+      {% else %}<span class="badge badge-soft-danger">{{ b.status }}</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Blood Donors{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4 class="fw-bold mb-0">Blood Donors</h4>
+  <a href="{% url 'bloodbank:donor_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Register Donor</a>
+</div>
+<div class="hms-card table-card p-0">
+  <div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Donor ID</th><th>Name</th><th>Blood Group</th><th>Phone</th><th>Last Donation</th><th>Eligible</th></tr></thead>
+    <tbody>
+      {% for d in donors %}
+      <tr>
+        <td class="fw-semibold">{{ d.id }}</td><td>{{ d.name }}</td>
+        <td><span class="badge badge-soft-info">{{ d.blood_group }}</span></td>
+        <td>{{ d.phone }}</td><td>{{ d.last_donation }}</td>
+        <td>{% if d.eligible %}<span class="badge badge-soft-success">Yes</span>{% else %}<span class="badge badge-soft-danger">No</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

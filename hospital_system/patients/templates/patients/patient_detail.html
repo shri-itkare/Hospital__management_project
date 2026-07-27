@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient.full_name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="d-flex align-items-center gap-3">
+    <span class="avatar-circle" style="width:56px;height:56px;font-size:1.3rem;">{{ patient.first_name|first|upper }}</span>
+    <div>
+      <h4 class="fw-bold mb-0">{{ patient.full_name }}</h4>
+      <span class="text-muted">{{ patient.patient_id }} &middot; {{ patient.get_gender_display }}, {{ patient.calculated_age|default:"-" }} yrs</span>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'appointments:create' %}?patient={{ patient.pk }}" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> Book Appointment</a>
+    <a href="{% url 'patients:update' patient.pk %}" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> Edit</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="hms-card p-4 mb-3">
+      <h6 class="fw-bold text-primary mb-3">Contact & Personal Details</h6>
+      <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Phone</dt><dd class="col-sm-8">{{ patient.phone_number }}</dd>
+        <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ patient.email|default:"-" }}</dd>
+        <dt class="col-sm-4 text-muted">Address</dt><dd class="col-sm-8">{{ patient.address|default:"-" }}, {{ patient.city }} {{ patient.state }} {{ patient.pincode }}</dd>
+        <dt class="col-sm-4 text-muted">Blood Group</dt><dd class="col-sm-8"><span class="badge badge-soft-info">{{ patient.blood_group }}</span></dd>
+        <dt class="col-sm-4 text-muted">Marital Status</dt><dd class="col-sm-8">{{ patient.get_marital_status_display|default:"-" }}</dd>
+        <dt class="col-sm-4 text-muted">Emergency Contact</dt><dd class="col-sm-8">{{ patient.emergency_contact_name|default:"-" }} ({{ patient.emergency_contact_relation|default:"-" }}) - {{ patient.emergency_contact_number|default:"-" }}</dd>
+      </dl>
+    </div>
+    <div class="hms-card p-4">
+      <h6 class="fw-bold text-primary mb-3">Medical Information</h6>
+      <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Known Allergies</dt><dd class="col-sm-8">{{ patient.known_allergies|default:"None reported" }}</dd>
+        <dt class="col-sm-4 text-muted">Chronic Conditions</dt><dd class="col-sm-8">{{ patient.chronic_conditions|default:"None reported" }}</dd>
+        <dt class="col-sm-4 text-muted">Notes</dt><dd class="col-sm-8">{{ patient.notes|default:"-" }}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="hms-card p-4">
+      <h6 class="fw-bold mb-3">Recent Appointments</h6>
+      {% for a in appointments %}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div>
+            <div class="fw-semibold small">{{ a.doctor.full_name }}</div>
+            <div class="text-muted small">{{ a.appointment_date|date:"d M Y" }}</div>
+          </div>
+          <span class="badge badge-soft-info">{{ a.get_status_display }}</span>
+        </div>
+      {% empty %}
+        <p class="text-muted small mb-0">No appointments yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ test.id }}{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">Lab Test {{ test.id }}</h4></div>
+<div class="hms-card p-4">
+  <dl class="row mb-0">
+    <dt class="col-sm-3 text-muted">Patient</dt><dd class="col-sm-9">{{ test.patient_name }}</dd>
+    <dt class="col-sm-3 text-muted">Test</dt><dd class="col-sm-9">{{ test.test_name }}</dd>
+    <dt class="col-sm-3 text-muted">Requested By</dt><dd class="col-sm-9">{{ test.requested_by }}</dd>
+    <dt class="col-sm-3 text-muted">Date</dt><dd class="col-sm-9">{{ test.date }}</dd>
+    <dt class="col-sm-3 text-muted">Status</dt><dd class="col-sm-9">{{ test.status }}</dd>
+    <dt class="col-sm-3 text-muted">Result</dt><dd class="col-sm-9">{{ test.result }}</dd>
+  </dl>
+  <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle"></i> Report file upload/download will be enabled once the Laboratory backend is implemented.</div>
+</div>
+{% endblock %}

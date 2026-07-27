@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h4 class="fw-bold mb-0">Billing & Invoices</h4><p class="text-muted mb-0"><span class="badge badge-soft-secondary">Sample UI Data - backend coming soon</span></p></div>
+  <a href="{% url 'billing:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Invoice</a>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="stat-card bg-grad-green h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Total Revenue (Paid)</div><h3>₹{{ total_revenue }}</h3></div>
+        <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="stat-card bg-grad-orange h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Pending Amount</div><h3>₹{{ pending_amount }}</h3></div>
+        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="hms-card table-card p-0">
+  <div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Invoice #</th><th>Patient</th><th>Type</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for i in invoices %}
+      <tr>
+        <td class="fw-semibold">{{ i.id }}</td><td>{{ i.patient_name }}</td><td>{{ i.type }}</td><td>{{ i.date }}</td>
+        <td>₹{{ i.amount }}</td>
+        <td>
+          {% if i.status == 'Paid' %}<span class="badge badge-soft-success">{{ i.status }}</span>
+          {% elif i.status == 'Partially Paid' %}<span class="badge badge-soft-warning">{{ i.status }}</span>
+          {% else %}<span class="badge badge-soft-danger">{{ i.status }}</span>{% endif %}
+        </td>
+        <td class="text-end"><a href="{% url 'billing:detail' i.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

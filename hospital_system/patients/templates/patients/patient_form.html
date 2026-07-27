@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-header"><h4 class="fw-bold mb-0">{{ title }}</h4></div>
+<div class="hms-card p-4">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h6 class="fw-bold text-primary mb-3">Personal Information</h6>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><label class="form-label small fw-semibold">First Name</label>{{ form.first_name }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Last Name</label>{{ form.last_name }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Gender</label>{{ form.gender }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Date of Birth</label>{{ form.date_of_birth }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Age (if DOB unknown)</label>{{ form.age }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Blood Group</label>{{ form.blood_group }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Marital Status</label>{{ form.marital_status }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Profile Photo</label>{{ form.profile_photo }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">ID Proof Document</label>{{ form.id_proof_document }}</div>
+    </div>
+
+    <h6 class="fw-bold text-primary mb-3">Contact Information</h6>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><label class="form-label small fw-semibold">Phone Number</label>{{ form.phone_number }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Email</label>{{ form.email }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">City</label>{{ form.city }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">State</label>{{ form.state }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Pincode</label>{{ form.pincode }}</div>
+      <div class="col-md-8"><label class="form-label small fw-semibold">Address</label>{{ form.address }}</div>
+    </div>
+
+    <h6 class="fw-bold text-primary mb-3">Emergency Contact</h6>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><label class="form-label small fw-semibold">Name</label>{{ form.emergency_contact_name }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Number</label>{{ form.emergency_contact_number }}</div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Relation</label>{{ form.emergency_contact_relation }}</div>
+    </div>
+
+    <h6 class="fw-bold text-primary mb-3">Medical Information</h6>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6"><label class="form-label small fw-semibold">Known Allergies</label>{{ form.known_allergies }}</div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">Chronic Conditions</label>{{ form.chronic_conditions }}</div>
+      <div class="col-md-12"><label class="form-label small fw-semibold">Notes</label>{{ form.notes }}</div>
+      <div class="col-md-3 form-check ms-2 mt-3">{{ form.is_active }} <label class="form-check-label small">Active Patient</label></div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary px-4">Save Patient</button>
+      <a href="{% url 'patients:list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
